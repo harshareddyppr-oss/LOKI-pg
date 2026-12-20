@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokesh PG — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+</head>
+
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-brand-badge">PG Owner Portal</span>
+        <h1 id="auth-pg-name">Lokesh PG</h1>
+        <p>Sign in to access and edit PG details</p>
+      </div>
+
+      <div id="auth-error" class="auth-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-control" value="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter admin password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Sign In to Dashboard</button>
+      </form>
+
+      <div class="auth-hint">
+        <strong>Default Login:</strong> Username <code>admin</code> / Password <code>lokeshpg2025</code><br>
+        <span id="auth-mode-note">Checking connection mode...</span>
+      </div>
+
+      <div style="text-align:center; margin-top: 1rem;">
+        <a href="index.html" style="font-size: 0.85rem; color: var(--navy); font-weight: 600;">&larr; Back to Public PG Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard App -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo" id="sidebar-pg-name">Lokesh PG</div>
+        <div class="sidebar-subtitle">Management &amp; Content Editor</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">PG Operations</div>
+        <button class="nav-item active" data-section="overview">
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-section="rooms">
+          <span>Rooms &amp; Beds</span>
+          <span class="nav-badge" id="badge-rooms">0</span>
+        </button>
+        <button class="nav-item" data-section="residents">
+          <span>Residents</span>
+          <span class="nav-badge" id="badge-residents">0</span>
+        </button>
+        <button class="nav-item" data-section="inquiries">
+          <span>Inquiries</span>
+          <span class="nav-badge" id="badge-inquiries">0</span>
+        </button>
+
+        <div class="nav-group-label">Website Details (CMS)</div>
+        <button class="nav-item" data-section="general">
+          <span>PG Info &amp; Hero</span>
+        </button>
+        <button class="nav-item" data-section="pricing">
+          <span>Rooms &amp; Pricing</span>
+        </button>
+        <button class="nav-item" data-section="amenities">
+          <span>Amenities</span>
+        </button>
+        <button class="nav-item" data-section="rules">
+          <span>House Rules</span>
+        </button>
+        <button class="nav-item" data-section="gallery">
+          <span>Photo Gallery</span>
+        </button>
+        <button class="nav-item" data-section="contact">
+          <span>Contact &amp; Map</span>
+        </button>
+
+        <div class="nav-group-label">System</div>
+        <button class="nav-item" data-section="settings">
+          <span>Settings &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-full">View Public Site</a>
+        <button id="logout-btn" class="btn btn-danger btn-full">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">&#9776;</button>
+          <h2 id="section-heading" class="topbar-title">Overview</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="mode-pill" class="mode-pill">Checking...</span>
+          <span id="unsaved-pill" class="unsaved-pill hidden">Unsaved changes</span>
+          <button id="save-all-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </header>
+
+      <main id="content-body" class="content-body">
+        <!-- Rendered dynamically by assets/dashboard.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Item</h3>
+        <button id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="assets/pg-store.js"></script>
+  <script src="assets/dashboard.js"></script>
+</body>
+
+</html>

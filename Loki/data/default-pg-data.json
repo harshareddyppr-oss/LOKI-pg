@@ -1,0 +1,345 @@
+{
+  "general": {
+    "pgName": "Lokesh PG",
+    "pageTitle": "Lokesh PG - Comfortable & Secure Accommodation in Hinjawadi",
+    "metaDescription": "Comfortable 1, 2 & 3 sharing rooms for students and working professionals in Hinjawadi Phase 1. Ladies & Gents accommodation with homely food and all amenities.",
+    "badge": "Ladies & Gents Accommodation",
+    "heroSubtitle": "Comfortable, secure 1, 2 & 3 sharing rooms for students and working professionals in the heart of Hinjawadi",
+    "highlights": [
+      "Separate Wings",
+      "4.8 Rating",
+      "Flexible Plans"
+    ],
+    "securityDeposit": "₹2,000 (refundable)",
+    "foodPolicy": "Available with or without mess service",
+    "whatsappNumber": "919637760123",
+    "primaryCallNumber": "+919637760123",
+    "footerCopy": "© 2026 Lokesh PG. All rights reserved.",
+    "footerLocation": "Hinjawadi Phase 1, Hinjawadi, Maharashtra 411057"
+  },
+  "pricing": [
+    {
+      "id": "plan-3-sharing",
+      "name": "3-Sharing Room",
+      "price": 5500,
+      "period": "per month",
+      "featured": false,
+      "badgeText": "",
+      "bedsCount": 3,
+      "features": [
+        "Three single beds",
+        "Individual lockers",
+        "Shared washroom access",
+        "Tiled flooring",
+        "Good ventilation",
+        "Food service available"
+      ]
+    },
+    {
+      "id": "plan-2-sharing",
+      "name": "2-Sharing Room",
+      "price": 6500,
+      "period": "per month",
+      "featured": true,
+      "badgeText": "Most Popular",
+      "bedsCount": 2,
+      "features": [
+        "Twin sharing room",
+        "Two single beds",
+        "Personal lockers",
+        "Spacious layout",
+        "Better privacy",
+        "Food service available"
+      ]
+    },
+    {
+      "id": "plan-1-sharing",
+      "name": "1-Sharing Room",
+      "price": 7000,
+      "period": "per month",
+      "featured": false,
+      "badgeText": "",
+      "bedsCount": 1,
+      "features": [
+        "Private single room",
+        "Single comfortable bed",
+        "Personal locker",
+        "Attached/dedicated washroom",
+        "Maximum privacy",
+        "Food service available"
+      ]
+    }
+  ],
+  "amenities": [
+    {
+      "id": "am-1",
+      "name": "Separate Ladies & Gents Wings",
+      "icon": "users",
+      "enabled": true
+    },
+    {
+      "id": "am-2",
+      "name": "Furnished Beds & Lockers",
+      "icon": "bed",
+      "enabled": true
+    },
+    {
+      "id": "am-3",
+      "name": "Homely Mess / Food Service",
+      "icon": "food",
+      "enabled": true
+    },
+    {
+      "id": "am-4",
+      "name": "High-Speed Wi-Fi",
+      "icon": "wifi",
+      "enabled": true
+    },
+    {
+      "id": "am-5",
+      "name": "24/7 Power & Water Backup",
+      "icon": "bolt",
+      "enabled": true
+    },
+    {
+      "id": "am-6",
+      "name": "CCTV Security Surveillance",
+      "icon": "shield",
+      "enabled": true
+    },
+    {
+      "id": "am-7",
+      "name": "Regular Housekeeping",
+      "icon": "calendar",
+      "enabled": true
+    },
+    {
+      "id": "am-8",
+      "name": "Laundry Facilities",
+      "icon": "sparkles",
+      "enabled": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-timings",
+      "title": "Entry & Exit Timings",
+      "items": [
+        "Ladies Wing: 9:00 PM (Sunday-Thursday), 10:00 PM (Friday-Saturday)",
+        "Gents Wing: 11:00 PM (All days)",
+        "Late entry requires prior intimation to warden"
+      ]
+    },
+    {
+      "id": "rule-visitors",
+      "title": "Visitor Policy",
+      "items": [
+        "Visitors allowed in common area only (not in rooms)",
+        "Visitor timings: 10:00 AM to 8:00 PM",
+        "Overnight stays not permitted"
+      ]
+    },
+    {
+      "id": "rule-notice",
+      "title": "Notice Period & Vacating",
+      "items": [
+        "15 days notice period required for vacating",
+        "Security deposit refunded within 7 days of vacating",
+        "Room must be left in clean condition"
+      ]
+    },
+    {
+      "id": "rule-general",
+      "title": "General Rules",
+      "items": [
+        "Maintain cleanliness in rooms and common areas",
+        "No cooking allowed in rooms",
+        "Respect fellow residents' peace and privacy"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "category": "exterior",
+      "caption": "Building Exterior",
+      "src": "images/exterior.jpg"
+    },
+    {
+      "id": "gal-2",
+      "category": "rooms",
+      "caption": "Room Interiors",
+      "src": "images/room1.jpg"
+    },
+    {
+      "id": "gal-3",
+      "category": "rooms",
+      "caption": "Twin Sharing Setup",
+      "src": "images/room2.jpg"
+    },
+    {
+      "id": "gal-4",
+      "category": "facilities",
+      "caption": "Common & Dining Area",
+      "src": "images/PG5.jpeg"
+    }
+  ],
+  "contact": {
+    "addressLines": [
+      "Lokesh PG (Ladies & Gents)",
+      "Hinjawadi Phase 1, Hinjawadi",
+      "Maharashtra 411057"
+    ],
+    "mapQueryUrl": "https://www.google.com/maps/search/?api=1&query=Lokesh+PG,+Hinjawadi+Phase+1+Hinjawadi+Maharashtra+411057",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.660808215851!2d73.739!3d18.594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a8c3e3e3e3%3A0x1234567890abcdef!2sHinjawadi%20Phase%201%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890",
+    "phones": [
+      {
+        "label": "Primary",
+        "number": "+91 96377 60123",
+        "tel": "+919637760123"
+      },
+      {
+        "label": "Secondary",
+        "number": "+91 83318 33046",
+        "tel": "+918331833046"
+      }
+    ],
+    "officeHours": [
+      "Monday - Saturday: 10:00 AM - 7:00 PM",
+      "Sunday: 10:00 AM - 2:00 PM"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "rm-101",
+      "roomNumber": "101",
+      "wing": "Ladies",
+      "floor": "1st Floor",
+      "sharingType": "2-Sharing",
+      "totalBeds": 2,
+      "occupiedBeds": 2,
+      "rentPerBed": 6500,
+      "status": "Full",
+      "notes": "Attached washroom, balcony"
+    },
+    {
+      "id": "rm-102",
+      "roomNumber": "102",
+      "wing": "Ladies",
+      "floor": "1st Floor",
+      "sharingType": "3-Sharing",
+      "totalBeds": 3,
+      "occupiedBeds": 2,
+      "rentPerBed": 5500,
+      "status": "Available",
+      "notes": "1 bed vacant near window"
+    },
+    {
+      "id": "rm-201",
+      "roomNumber": "201",
+      "wing": "Gents",
+      "floor": "2nd Floor",
+      "sharingType": "2-Sharing",
+      "totalBeds": 2,
+      "occupiedBeds": 1,
+      "rentPerBed": 6500,
+      "status": "Available",
+      "notes": "1 bed available immediately"
+    },
+    {
+      "id": "rm-202",
+      "roomNumber": "202",
+      "wing": "Gents",
+      "floor": "2nd Floor",
+      "sharingType": "1-Sharing",
+      "totalBeds": 1,
+      "occupiedBeds": 1,
+      "rentPerBed": 7000,
+      "status": "Full",
+      "notes": "Dedicated washroom"
+    },
+    {
+      "id": "rm-301",
+      "roomNumber": "301",
+      "wing": "Gents",
+      "floor": "3rd Floor",
+      "sharingType": "3-Sharing",
+      "totalBeds": 3,
+      "occupiedBeds": 2,
+      "rentPerBed": 5500,
+      "status": "Available",
+      "notes": "Corner ventilated room"
+    }
+  ],
+  "residents": [
+    {
+      "id": "res-1",
+      "name": "Priya Deshmukh",
+      "phone": "9823011223",
+      "wing": "Ladies",
+      "roomNumber": "101",
+      "bedLabel": "Bed A",
+      "moveInDate": "2026-06-01",
+      "monthlyRent": 6500,
+      "depositPaid": 2000,
+      "rentStatus": "Paid",
+      "foodIncluded": true,
+      "notes": "IT Park Phase 1 employee"
+    },
+    {
+      "id": "res-2",
+      "name": "Sneha Kulkarni",
+      "phone": "9765432109",
+      "wing": "Ladies",
+      "roomNumber": "101",
+      "bedLabel": "Bed B",
+      "moveInDate": "2026-07-15",
+      "monthlyRent": 6500,
+      "depositPaid": 2000,
+      "rentStatus": "Pending",
+      "foodIncluded": true,
+      "notes": "Rent due on 5th"
+    },
+    {
+      "id": "res-3",
+      "name": "Rahul Sharma",
+      "phone": "9890123456",
+      "wing": "Gents",
+      "roomNumber": "201",
+      "bedLabel": "Bed A",
+      "moveInDate": "2026-05-10",
+      "monthlyRent": 6500,
+      "depositPaid": 2000,
+      "rentStatus": "Paid",
+      "foodIncluded": true,
+      "notes": ""
+    },
+    {
+      "id": "res-4",
+      "name": "Amit Patel",
+      "phone": "9922334455",
+      "wing": "Gents",
+      "roomNumber": "202",
+      "bedLabel": "Single",
+      "moveInDate": "2026-04-01",
+      "monthlyRent": 7000,
+      "depositPaid": 2000,
+      "rentStatus": "Paid",
+      "foodIncluded": false,
+      "notes": "Without mess plan"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-1",
+      "name": "Ananya Verma",
+      "phone": "9876543210",
+      "gender": "ladies",
+      "sharing": "2-sharing",
+      "moveInDate": "2027-01-01",
+      "status": "New",
+      "notes": "Requested weekend visit",
+      "createdAt": "2026-12-16T10:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokesh PG - Comfortable &amp; Secure Accommodation in Hinjawadi</title>
+    <meta name="description"
+        content="Comfortable 1, 2 & 3 sharing rooms for students and working professionals in Hinjawadi Phase 1. Ladies & Gents accommodation with homely food and all amenities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #1a2a3a;
+            --navy: #2d4a5c;
+            --navy-light: #3d5a6c;
+            --gold: #d4a843;
+            --gold-light: #e8c56d;
+            --gold-dark: #b89030;
+            --cream: #fef9f0;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-500: #737373;
+            --gray-700: #404040;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --transition: all 0.2s ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--cream);
+            color: var(--gray-700);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy-dark);
+            line-height: 1.2;
+        }
+
+        .section-title { font-size: clamp(1.75rem, 4vw, 2.5rem); text-align: center; margin-bottom: 1rem; color: var(--navy-dark); }
+        .section-subtitle { text-align: center; color: var(--gray-500); font-size: 1rem; max-width: 600px; margin: 0 auto 2.5rem; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.875rem 1.5rem; font-size: 1rem; font-weight: 600;
+            border-radius: var(--radius-md); transition: var(--transition); text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white); box-shadow: 0 4px 14px rgba(212, 168, 67, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 168, 67, 0.5); }
+
+        .btn-secondary { background: var(--white); color: var(--navy-dark); border: 2px solid var(--gold); }
+        .btn-secondary:hover { background: var(--gold); color: var(--white); }
+
+        .btn-outline { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: var(--white); }
+        .btn-full { width: 100%; }
+
+        /* Header */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(26, 42, 58, 0.95); backdrop-filter: blur(10px); box-shadow: var(--shadow-md);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem; max-width: 1200px; margin: 0 auto; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+        .nav-links { display: none; gap: 1.5rem; }
+        .nav-links a { color: var(--white); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-toggle { display: flex; flex-direction: column; gap: 4px; padding: 0.5rem; }
+        .nav-toggle span { width: 24px; height: 2px; background: var(--gold); transition: var(--transition); }
+        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+
+        .nav-menu {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--navy-dark); padding: 1rem; box-shadow: var(--shadow-lg);
+        }
+        .nav-menu.active { display: block; }
+        .nav-menu a { display: block; padding: 0.75rem 1rem; color: var(--white); border-radius: var(--radius-sm); transition: var(--transition); }
+        .nav-menu a:hover { background: var(--navy-light); color: var(--gold); }
+
+        /* Hero */
+        .hero {
+            position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 1rem 4rem;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%); overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23d4a843" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 60px 60px; opacity: 0.3;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-badge {
+            display: inline-block; background: rgba(212, 168, 67, 0.2); color: var(--gold-light);
+            padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.875rem; font-weight: 600;
+            margin-bottom: 1.5rem; border: 1px solid rgba(212, 168, 67, 0.3);
+        }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); color: var(--white); margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+        .hero-subtitle { font-size: clamp(1.125rem, 2.5vw, 1.5rem); color: var(--gray-200); margin-bottom: 2rem; line-height: 1.5; }
+        .hero-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .hero-feature { display: flex; align-items: center; gap: 0.5rem; color: var(--gray-200); font-size: 0.875rem; }
+        .hero-feature svg { width: 20px; height: 20px; color: var(--gold); }
+        .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+        .hero-cta .btn { min-width: 160px; }
+
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; }
+        .scroll-indicator svg { width: 30px; height: 30px; color: var(--gold); opacity: 0.7; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        section { padding: 4rem 0; }
+        @media (min-width: 768px) { section { padding: 5rem 0; } }
+
+        /* Gallery */
+        .gallery { background: var(--white); }
+        .gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .filter-btn { padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; border-radius: 50px; background: var(--gray-100); color: var(--gray-700); transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { background: var(--gold); color: var(--white); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); cursor: pointer; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--navy-light), var(--navy)); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 42, 58, 0.9), transparent); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; opacity: 0; transition: var(--transition); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-caption { color: var(--white); font-weight: 600; font-size: 1rem; }
+        .gallery-category { color: var(--gold-light); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(26, 42, 58, 0.95); padding: 2rem; overflow: auto; }
+        .lightbox.active { display: flex; align-items: center; justify-content: center; }
+        .lightbox-content { max-width: 90%; max-height: 80vh; }
+        .lightbox-close { position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--white); border-radius: 50%; font-size: 1.5rem; color: var(--navy-dark); }
+
+        /* Pricing */
+        .pricing { background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%); }
+        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+        .pricing-card { background: var(--white); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-lg); text-align: center; transition: var(--transition); border: 2px solid transparent; position: relative; overflow: hidden; }
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); border-color: var(--gold); }
+        .pricing-card.featured { border-color: var(--gold); }
+        .pricing-card.featured::before { content: 'Most Popular'; position: absolute; top: 1rem; right: -2rem; background: var(--gold); color: var(--white); padding: 0.25rem 2.5rem; font-size: 0.75rem; font-weight: 600; transform: rotate(45deg); }
+        .pricing-icon { width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .pricing-icon svg { width: 30px; height: 30px; }
+        .pricing-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .pricing-price { font-size: 2rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 0.25rem; font-family: 'Playfair Display', serif; }
+        .pricing-period { color: var(--gray-500); font-size: 0.875rem; margin-bottom: 1.5rem; }
+        .pricing-features { list-style: none; margin-bottom: 1.5rem; text-align: left; }
+        .pricing-features li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; font-size: 0.9375rem; color: var(--gray-700); }
+        .pricing-features li svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+        .pricing-note { text-align: center; margin-top: 2rem; padding: 1rem; background: var(--navy-dark); color: var(--white); border-radius: var(--radius-md); max-width: 500px; margin-left: auto; margin-right: auto; }
+        .pricing-note strong { color: var(--gold-light); }
+
+        .availability-pill {
+            display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.9rem; border-radius: 999px;
+            background: rgba(212, 168, 67, 0.14); color: var(--navy-dark);
+            border: 1px solid rgba(212, 168, 67, 0.45); font-size: 0.85rem; font-weight: 600;
+        }
+
+        /* Amenities */
+        .amenities { background: var(--navy-dark); color: var(--white); }
+        .amenities .section-title { color: var(--white); }
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        .amenity-card { text-align: center; padding: 1.5rem 1rem; background: rgba(255, 255, 255, 0.05); border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.1); transition: var(--transition); }
+        .amenity-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-4px); border-color: var(--gold); }
+        .amenity-icon { width: 50px; height: 50px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .amenity-icon svg { width: 24px; height: 24px; }
+        .amenity-name { font-weight: 500; font-size: 0.9375rem; line-height: 1.4; }
+
+        /* House Rules */
+        .house-rules { background: var(--white); }
+        .rules-container { max-width: 800px; margin: 0 auto; }
+        .accordion { border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+        .accordion-item { border-bottom: 1px solid var(--gray-200); }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-header { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; background: var(--gray-100); font-weight: 600; color: var(--navy-dark); font-size: 1rem; transition: var(--transition); }
+        .accordion-header:hover { background: var(--gray-200); }
+        .accordion-header svg { width: 20px; height: 20px; color: var(--gold); transition: transform 0.3s ease; }
+        .accordion-header.active svg { transform: rotate(180deg); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .accordion-content-inner { padding: 1.5rem; background: var(--white); }
+        .accordion-content ul { list-style: none; }
+        .accordion-content li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; color: var(--gray-700); }
+        .accordion-content li svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+        /* Contact */
+        .contact { background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%); }
+        .contact-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+        @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .contact-details { margin-bottom: 2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .contact-icon { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .contact-icon svg { width: 22px; height: 22px; color: var(--white); }
+        .contact-item-label { font-weight: 600; color: var(--navy-dark); margin-bottom: 0.25rem; }
+        .contact-item-value { color: var(--gray-700); }
+        .contact-item-value a { color: var(--gold-dark); font-weight: 500; }
+        .map-container { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); height: 300px; background: var(--gray-200); }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* Contact Form */
+        .contact-form { background: var(--white); padding: 2rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+        .contact-form h3 { font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-weight: 500; color: var(--navy-dark); margin-bottom: 0.5rem; font-size: 0.9375rem; }
+        .form-control { width: 100%; padding: 0.875rem 1rem; border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; transition: var(--transition); background: var(--white); }
+        .form-control:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.1); }
+        select.form-control { cursor: pointer; }
+
+        /* Footer */
+        .footer { background: var(--navy-dark); color: var(--gray-300); padding: 3rem 1rem 1rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--gold); margin-bottom: 1rem; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+        .footer-links a { color: var(--gray-300); transition: var(--transition); }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid var(--navy-light); padding-top: 1.5rem; font-size: 0.875rem; text-align: center; }
+
+        /* Sticky Mobile Bar */
+        .mobile-sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; display: flex; background: var(--white); box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); padding: 0.75rem 1rem; }
+        .mobile-sticky-bar .btn { flex: 1; padding: 0.875rem 1rem; font-size: 0.9375rem; }
+        .mobile-sticky-bar .btn-call { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--white); margin-right: 0.5rem; }
+        .mobile-sticky-bar .btn-whatsapp { background: #25D366; color: var(--white); }
+
+        @media (min-width: 768px) {
+            .mobile-sticky-bar { display: none; }
+            .nav-links { display: flex; }
+            .nav-toggle, .nav-menu { display: none; }
+        }
+
+        .text-center { text-align: center; }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo" id="site-logo">Lokesh PG</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#pricing">Rooms</a>
+                <a href="#amenities">Amenities</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        <div class="nav-menu">
+            <a href="#home">Home</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#pricing">Rooms</a>
+            <a href="#amenities">Amenities</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge" id="hero-badge">Ladies &amp; Gents Accommodation</span>
+            <h1 id="hero-title">Lokesh PG</h1>
+            <p class="hero-subtitle" id="hero-subtitle">Comfortable, secure 1, 2 &amp; 3 sharing rooms for students and working professionals in the heart of Hinjawadi</p>
+            <div class="hero-features" id="hero-features"></div>
+            <div class="hero-cta">
+                <a href="tel:+919637760123" id="hero-call-btn" class="btn btn-primary">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                    </svg>
+                    Call Now
+                </a>
+                <a href="#contact" class="btn btn-secondary">Book a Room Visit</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-subtitle">Take a virtual tour of our facilities and rooms</p>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="exterior">Exterior</button>
+                <button class="filter-btn" data-filter="rooms">Rooms</button>
+                <button class="filter-btn" data-filter="facilities">Facilities</button>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content" id="lightbox-content"></div>
+    </div>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Rooms &amp; Pricing</h2>
+            <p class="section-subtitle">Choose the perfect accommodation that fits your needs and budget</p>
+            <div class="text-center" id="availability-banner" style="margin-bottom: 1.75rem;"></div>
+            <div class="pricing-grid" id="pricing-grid"></div>
+            <div class="pricing-note" id="pricing-note"></div>
+        </div>
+    </section>
+
+    <section id="amenities" class="amenities">
+        <div class="container">
+            <h2 class="section-title">Amenities &amp; Facilities</h2>
+            <p class="section-subtitle">Everything you need for a comfortable stay</p>
+            <div class="amenities-grid" id="amenities-grid"></div>
+        </div>
+    </section>
+
+    <section class="house-rules">
+        <div class="container">
+            <h2 class="section-title">House Rules &amp; Timings</h2>
+            <p class="section-subtitle">Guidelines to ensure a peaceful living environment for everyone</p>
+            <div class="rules-container">
+                <div class="accordion" id="rules-accordion"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact &amp; Location</h2>
+            <p class="section-subtitle">Get in touch to schedule a visit or book your room</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details" id="contact-details"></div>
+                    <div class="map-container">
+                        <iframe id="contact-map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.660808215851!2d73.739!3d18.594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a8c3e3e3e3%3A0x1234567890abcdef!2sHinjawadi%20Phase%201%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokesh PG Location Map">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form class="contact-form" id="inquiry-form">
+                        <h3>Book a Room Visit</h3>
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" class="form-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="ladies">Ladies</option>
+                                <option value="gents">Gents</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sharing">Preferred Sharing *</label>
+                            <select id="sharing" name="sharing" class="form-control" required>
+                                <option value="">Select Room Type</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Expected Move-in Date</label>
+                            <input type="date" id="date" name="date" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L0 9.133l3.71 1.566 7.562-7.562-1.566-3.71L2.003 5.884zm12.95 2.288l-1.758 1.758 3.71 1.566 1.998-3.249-3.95-.075z" />
+                            </svg>
+                            Book via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo" id="footer-logo">Lokesh PG</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#pricing">Rooms</a>
+                <a href="#amenities">Amenities</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p id="footer-copy">&copy; 2026 Lokesh PG. All rights reserved.</p>
+                <p id="footer-location" style="margin-top: 0.5rem;">Hinjawadi Phase 1, Hinjawadi, Maharashtra 411057</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-sticky-bar">
+        <a href="tel:+919637760123" id="mobile-call-btn" class="btn btn-call">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            Call Now
+        </a>
+        <a href="https://wa.me/919637760123" id="mobile-wa-btn" class="btn btn-whatsapp">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 20l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            WhatsApp
+        </a>
+    </div>
+
+    <script id="pg-public-data" type="application/json">{"general":{"pgName":"Lokesh PG","pageTitle":"Lokesh PG - Comfortable & Secure Accommodation in Hinjawadi","metaDescription":"Comfortable 1, 2 & 3 sharing rooms for students and working professionals in Hinjawadi Phase 1. Ladies & Gents accommodation with homely food and all amenities.","badge":"Ladies & Gents Accommodation","heroSubtitle":"Comfortable, secure 1, 2 & 3 sharing rooms for students and working professionals in the heart of Hinjawadi","highlights":["Separate Wings","4.8 Rating","Flexible Plans"],"securityDeposit":"₹2,000 (refundable)","foodPolicy":"Available with or without mess service","whatsappNumber":"919637760123","primaryCallNumber":"+919637760123","footerCopy":"© 2026 Lokesh PG. All rights reserved.","footerLocation":"Hinjawadi Phase 1, Hinjawadi, Maharashtra 411057"},"pricing":[{"id":"plan-3-sharing","name":"3-Sharing Room","price":5500,"period":"per month","featured":false,"badgeText":"","bedsCount":3,"features":["Three single beds","Individual lockers","Shared washroom access","Tiled flooring","Good ventilation","Food service available"]},{"id":"plan-2-sharing","name":"2-Sharing Room","price":6500,"period":"per month","featured":true,"badgeText":"Most Popular","bedsCount":2,"features":["Twin sharing room","Two single beds","Personal lockers","Spacious layout","Better privacy","Food service available"]},{"id":"plan-1-sharing","name":"1-Sharing Room","price":7000,"period":"per month","featured":false,"badgeText":"","bedsCount":1,"features":["Private single room","Single comfortable bed","Personal locker","Attached/dedicated washroom","Maximum privacy","Food service available"]}],"amenities":[{"id":"am-1","name":"Separate Ladies & Gents Wings","icon":"users","enabled":true},{"id":"am-2","name":"Furnished Beds & Lockers","icon":"bed","enabled":true},{"id":"am-3","name":"Homely Mess / Food Service","icon":"food","enabled":true},{"id":"am-4","name":"High-Speed Wi-Fi","icon":"wifi","enabled":true},{"id":"am-5","name":"24/7 Power & Water Backup","icon":"bolt","enabled":true},{"id":"am-6","name":"CCTV Security Surveillance","icon":"shield","enabled":true},{"id":"am-7","name":"Regular Housekeeping","icon":"calendar","enabled":true},{"id":"am-8","name":"Laundry Facilities","icon":"sparkles","enabled":true}],"rules":[{"id":"rule-timings","title":"Entry & Exit Timings","items":["Ladies Wing: 9:00 PM (Sunday-Thursday), 10:00 PM (Friday-Saturday)","Gents Wing: 11:00 PM (All days)","Late entry requires prior intimation to warden"]},{"id":"rule-visitors","title":"Visitor Policy","items":["Visitors allowed in common area only (not in rooms)","Visitor timings: 10:00 AM to 8:00 PM","Overnight stays not permitted"]},{"id":"rule-notice","title":"Notice Period & Vacating","items":["15 days notice period required for vacating","Security deposit refunded within 7 days of vacating","Room must be left in clean condition"]},{"id":"rule-general","title":"General Rules","items":["Maintain cleanliness in rooms and common areas","No cooking allowed in rooms","Respect fellow residents' peace and privacy"]}],"gallery":[{"id":"gal-1","category":"exterior","caption":"Building Exterior","src":"images/exterior.jpg"},{"id":"gal-2","category":"rooms","caption":"Room Interiors","src":"images/room1.jpg"},{"id":"gal-3","category":"rooms","caption":"Twin Sharing Setup","src":"images/room2.jpg"},{"id":"gal-4","category":"facilities","caption":"Common & Dining Area","src":"images/PG5.jpeg"}],"contact":{"addressLines":["Lokesh PG (Ladies & Gents)","Hinjawadi Phase 1, Hinjawadi","Maharashtra 411057"],"mapQueryUrl":"https://www.google.com/maps/search/?api=1&query=Lokesh+PG,+Hinjawadi+Phase+1+Hinjawadi+Maharashtra+411057","mapEmbedUrl":"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.660808215851!2d73.739!3d18.594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a8c3e3e3e3%3A0x1234567890abcdef!2sHinjawadi%20Phase%201%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890","phones":[{"label":"Primary","number":"+91 96377 60123","tel":"+919637760123"},{"label":"Secondary","number":"+91 83318 33046","tel":"+918331833046"}],"officeHours":["Monday - Saturday: 10:00 AM - 7:00 PM","Sunday: 10:00 AM - 2:00 PM"]},"availability":{"totalBeds":11,"occupiedBeds":8,"availableBeds":3,"bySharing":{"2-Sharing":{"totalBeds":4,"availableBeds":1},"3-Sharing":{"totalBeds":6,"availableBeds":2},"1-Sharing":{"totalBeds":1,"availableBeds":0}}}}</script>
+    <script>
+        (function () {
+            'use strict';
+
+            const AMENITY_ICONS = {
+                users: '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>',
+                bed: '<svg fill="currentColor" viewBox="0 0 24 24"><path d="M3 7v10h2v-2h14v2h2V11a3 3 0 00-3-3h-7v5H5V7H3zm4 4a2 2 0 100-4 2 2 0 000 4z"/></svg>',
+                food: '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg>',
+                wifi: '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>',
+                bolt: '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>',
+                shield: '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>',
+                calendar: '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>',
+                sparkles: '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm2.5 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm4 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" clip-rule="evenodd"/></svg>'
+            };
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatCurrency(value) {
+                return '₹' + (Number(value) || 0).toLocaleString('en-IN');
+            }
+
+            function placeholderSvg(caption, category) {
+                const label = escapeHtml(caption || 'Lokesh PG');
+                const cat = escapeHtml((category || 'photo').toUpperCase());
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2a3a"/><stop offset="100%" stop-color="#2d4a5c"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="36" y="36" width="728" height="528" rx="18" fill="none" stroke="#d4a843" stroke-opacity="0.45" stroke-width="2"/><text x="400" y="275" text-anchor="middle" fill="#e8c56d" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">${cat}</text><text x="400" y="325" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="34" font-weight="bold">${label}</text><text x="400" y="370" text-anchor="middle" fill="#d4d4d4" font-family="Arial,sans-serif" font-size="16">Lokesh PG • Hinjawadi Phase 1</text></svg>`;
+                return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+            }
+
+            let activePgData = JSON.parse(document.getElementById('pg-public-data').textContent);
+            let currentGalleryFilter = 'all';
+
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            function applyGalleryFilter(filter) {
+                currentGalleryFilter = filter;
+                document.querySelectorAll('#gallery-grid .gallery-item').forEach(item => {
+                    item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+                });
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    applyGalleryFilter(btn.dataset.filter);
+                });
+            });
+
+            window.openLightbox = function (element) {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxContent = document.getElementById('lightbox-content');
+                const category = element.querySelector('.gallery-category').textContent;
+                const caption = element.querySelector('.gallery-caption').textContent;
+                const imgElement = element.querySelector('img');
+                const imgSrc = imgElement && imgElement.src ? imgElement.src : placeholderSvg(caption, category);
+
+                lightboxContent.innerHTML = `
+                    <div style="text-align:center;color:white;margin-bottom:1rem;">
+                        <p style="color:var(--gold-light);font-size:0.875rem;text-transform:uppercase;">${escapeHtml(category)}</p>
+                        <p style="font-size:1.25rem;font-weight:600;">${escapeHtml(caption)}</p>
+                    </div>
+                    <img src="${escapeHtml(imgSrc)}" loading="lazy" style="max-width: 100%; max-height: 70vh; border-radius: var(--radius-lg); object-fit: contain; box-shadow: var(--shadow-xl);" />
+                `;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function (event) {
+                if (!event || event.target === document.getElementById('lightbox') || event.target.classList.contains('lightbox-close')) {
+                    document.getElementById('lightbox').classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            };
+
+            window.toggleAccordion = function (header) {
+                const content = header.nextElementSibling;
+                const isActive = header.classList.contains('active');
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    h.classList.remove('active');
+                    h.nextElementSibling.style.maxHeight = null;
+                });
+                if (!isActive) {
+                    header.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            };
+
+            function renderPgSite(data) {
+                activePgData = data;
+                const g = data.general || {};
+                const checkIcon = '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>';
+                const ruleCheckIcon = '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>';
+
+                if (g.pageTitle) document.title = g.pageTitle;
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc && g.metaDescription) metaDesc.setAttribute('content', g.metaDescription);
+
+                document.getElementById('site-logo').textContent = g.pgName || 'Lokesh PG';
+                document.getElementById('footer-logo').textContent = g.pgName || 'Lokesh PG';
+                document.getElementById('hero-badge').textContent = g.badge || 'Ladies & Gents Accommodation';
+                document.getElementById('hero-title').textContent = g.pgName || 'Lokesh PG';
+                document.getElementById('hero-subtitle').textContent = g.heroSubtitle || '';
+                document.getElementById('footer-copy').textContent = g.footerCopy || '';
+                document.getElementById('footer-location').textContent = g.footerLocation || '';
+
+                const callHref = `tel:${g.primaryCallNumber || '+919637760123'}`;
+                document.getElementById('hero-call-btn').setAttribute('href', callHref);
+                document.getElementById('mobile-call-btn').setAttribute('href', callHref);
+                const waNum = g.whatsappNumber || '919637760123';
+                document.getElementById('mobile-wa-btn').setAttribute(
+                    'href',
+                    `https://wa.me/${encodeURIComponent(waNum)}?text=${encodeURIComponent(`Hi, I am interested in booking a room at ${g.pgName || 'Lokesh PG'}`)}`
+                );
+
+                const starSvg = '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>';
+                document.getElementById('hero-features').innerHTML = (g.highlights || [])
+                    .map(h => `<span class="hero-feature">${starSvg}${escapeHtml(h)}</span>`)
+                    .join('');
+
+                document.getElementById('gallery-grid').innerHTML = (data.gallery || [])
+                    .map(item => {
+                        const fallback = placeholderSvg(item.caption, item.category);
+                        return `
+                            <div class="gallery-item" data-category="${escapeHtml(item.category)}" onclick="openLightbox(this)">
+                                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" data-fallback="${fallback}" onerror="this.onerror=null;if(this.dataset.fallback)this.src=this.dataset.fallback;">
+                                <div class="gallery-overlay">
+                                    <span class="gallery-category">${escapeHtml(item.category)}</span>
+                                    <span class="gallery-caption">${escapeHtml(item.caption)}</span>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .join('');
+                applyGalleryFilter(currentGalleryFilter);
+
+                const avail = data.availability;
+                const availBanner = document.getElementById('availability-banner');
+                if (avail && typeof avail.availableBeds === 'number') {
+                    availBanner.innerHTML = `<span class="availability-pill">${avail.availableBeds} Bed${avail.availableBeds === 1 ? '' : 's'} Currently Available</span>`;
+                } else {
+                    availBanner.innerHTML = '';
+                }
+
+                document.getElementById('pricing-grid').innerHTML = (data.pricing || [])
+                    .map(plan => {
+                        const bedsCount = Number(plan.bedsCount) || 1;
+                        const rects = Array.from({ length: Math.min(3, bedsCount) }, (_, idx) => {
+                            const w = bedsCount >= 3 ? 4 : 5;
+                            const x = bedsCount >= 3 ? 5 + idx * 5 : bedsCount === 2 ? 6 + idx * 7 : 7;
+                            return `<rect x="${x}" y="9" width="${w}" height="6" />`;
+                        }).join('');
+                        return `
+                            <div class="pricing-card ${plan.featured ? 'featured' : ''}">
+                                <div class="pricing-icon">
+                                    <svg fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M3 5v14h18V5H3zm16 12H5V7h14v10z" />
+                                        ${rects}
+                                    </svg>
+                                </div>
+                                <h3>${escapeHtml(plan.name)}</h3>
+                                <div class="pricing-price">${formatCurrency(plan.price)}</div>
+                                <div class="pricing-period">${escapeHtml(plan.period || 'per month')}</div>
+                                <ul class="pricing-features">
+                                    ${(plan.features || []).map(f => `<li>${checkIcon} ${escapeHtml(f)}</li>`).join('')}
+                                </ul>
+                                <a href="#contact" class="btn ${plan.featured ? 'btn-primary' : 'btn-outline'} btn-full">Enquire Now</a>
+                            </div>
+                        `;
+                    })
+                    .join('');
+
+                document.getElementById('pricing-note').innerHTML = `
+                    <strong>Security Deposit:</strong> ${escapeHtml(g.securityDeposit || '₹2,000 (refundable)')} |
+                    <strong>Food:</strong> ${escapeHtml(g.foodPolicy || 'Available with or without mess service')}
+                `;
+
+                const sharingSelect = document.getElementById('sharing');
+                sharingSelect.innerHTML = `<option value="">Select Room Type</option>` + (data.pricing || [])
+                    .map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${formatCurrency(p.price)}/month)</option>`)
+                    .join('');
+
+                document.getElementById('amenities-grid').innerHTML = (data.amenities || [])
+                    .filter(a => a.enabled !== false)
+                    .map(a => `
+                        <div class="amenity-card">
+                            <div class="amenity-icon">${AMENITY_ICONS[a.icon] || AMENITY_ICONS.sparkles}</div>
+                            <div class="amenity-name">${escapeHtml(a.name)}</div>
+                        </div>
+                    `)
+                    .join('');
+
+                document.getElementById('rules-accordion').innerHTML = (data.rules || [])
+                    .map(rule => `
+                        <div class="accordion-item">
+                            <button class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>${escapeHtml(rule.title)}</span>
+                                <svg fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    <ul>
+                                        ${(rule.items || []).map(item => `<li>${ruleCheckIcon} ${escapeHtml(item)}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `)
+                    .join('');
+
+                const c = data.contact || {};
+                const addressHtml = (c.addressLines || []).map(l => escapeHtml(l)).join('<br>');
+                const phonesHtml = (c.phones || [])
+                    .map(ph => `<a href="tel:${escapeHtml(ph.tel || ph.number)}">${escapeHtml(ph.number)}</a>`)
+                    .join('<br>');
+                const hoursHtml = (c.officeHours || []).map(h => escapeHtml(h)).join('<br>');
+
+                document.getElementById('contact-details').innerHTML = `
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Address</div>
+                            <div class="contact-item-value"><a href="${escapeHtml(c.mapQueryUrl || '#')}" target="_blank" rel="noopener" style="color: var(--gold-dark); font-weight: 500; text-decoration: underline;">${addressHtml}</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Phone Numbers</div>
+                            <div class="contact-item-value">${phonesHtml}</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" /></svg>
+                        </div>
+                        <div>
+                            <div class="contact-item-label">Office Hours</div>
+                            <div class="contact-item-value">${hoursHtml}</div>
+                        </div>
+                    </div>
+                `;
+
+                if (c.mapEmbedUrl) {
+                    document.getElementById('contact-map-frame').setAttribute('src', c.mapEmbedUrl);
+                }
+            }
+
+            document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(this));
+                const pgName = activePgData.general?.pgName || 'Lokesh PG';
+                const waNumber = activePgData.general?.whatsappNumber || '919637760123';
+                const message = `Hi, I'm interested in booking a room at ${pgName}.\n\nName: ${data.name}\nPhone: ${data.phone}\nGender: ${data.gender}\nRoom Type: ${data.sharing}\nMove-in Date: ${data.date || 'Not specified'}`;
+                window.open(`https://wa.me/${encodeURIComponent(waNumber)}?text=${encodeURIComponent(message)}`, '_blank');
+                this.reset();
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.header');
+                header.style.background = window.scrollY > 50 ? 'rgba(26, 42, 58, 0.98)' : 'rgba(26, 42, 58, 0.95)';
+            });
+
+            renderPgSite(activePgData);
+            if (window.location.protocol !== 'file:') {
+                fetch('pg-data.json', { cache: 'no-store' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(json => { if (json && json.general) renderPgSite(json); })
+                    .catch(() => {});
+            }
+        })();
+    </script>
+</body>
+
+</html>
